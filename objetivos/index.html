@@ -48,6 +48,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .sync{font-size:13px;color:var(--soft);white-space:nowrap;border:1px solid var(--rule);background:none;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.rfr{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.rfr svg{width:20px;height:20px}
+.rfr:active{transform:scale(.92)}
+.rfr.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .sync.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
 .sync.err{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 dialog{border:0;border-radius:20px;padding:24px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -66,6 +71,7 @@ dialog .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-
 <header class="app">
   <div class="wrap bar">
     <h1>Objetivos <span>2027</span></h1>
+    <button class="rfr" id="rfr" type="button" aria-label="Refrescar" title="Refrescar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     <button class="sync" id="sync" type="button" title="Conexión con Google Sheets">Sin conectar</button>
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button class="tab" role="tab" id="t-objetivos" data-v="objetivos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Objetivos</button>
@@ -370,6 +376,10 @@ async function pull(){if(!API){st('','Sin conectar');ready=true;return}st('','Si
   try{const r=await fetch(API+'?clave='+encodeURIComponent(CLAVE)+'&t='+Date.now());const j=await r.json();if(j.error)throw 0;
     ready=true;if(j.estado){S=norm(j.estado);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}editing=null;render();st('ok','Al día ✓')}else await push()}
   catch(e){ready=true;st('err','Sin conexión · guardado aquí')}}
+$('rfr').addEventListener('click',async()=>{const b=$('rfr');if(b.classList.contains('spin'))return;b.classList.add('spin');st('','Refrescando…');
+  try{if(pending){clearTimeout(timer);await push()}}catch(e){}
+  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(e){}
+  location.reload()});
 sync.addEventListener('click',()=>{$('connInp').value=API?API+'?clave='+CLAVE:'';$('dlg').showModal()});
 $('connForm').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='ok'){const v=$('connInp').value.trim();try{const u=new URL(v);if(!u.searchParams.get('clave'))throw 0;localStorage.setItem(CK,v);location.reload()}catch(err){e.preventDefault();$('connInp').focus();$('connInp').style.borderColor='var(--red)'}}});
 $('connOff').addEventListener('click',()=>{try{localStorage.removeItem(CK)}catch(e){}location.reload()});
