@@ -149,6 +149,19 @@ li.done .gbody label{color:var(--soft);text-decoration:line-through;text-decorat
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--off)}
 .stp{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--c);background:var(--bg);color:var(--c);font-size:22px;font-weight:800;cursor:pointer;line-height:1}
 .stp:active{transform:scale(.92)}
+.sacred{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 22px;margin-bottom:24px}
+.sacred h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.sacred h3 svg{width:24px;height:24px;color:#ffc400}
+.sacred .hint{margin:6px 0 0;color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.sacred ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.sacred li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg) 10%,transparent)}
+.sacred li .chk{background:transparent}
+.sacred li .chk:checked{background:var(--c)}
+.sacred li label{flex:1;cursor:pointer;font-weight:600}
+.sacred li.done label{text-decoration:line-through;opacity:.6}
+.sacred .tag{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap;filter:brightness(1.3)}
+.ico.star.on{color:#e0a800}
+.ico.star.on svg{fill:currentColor}
 .restore{border:0;background:none;color:var(--c);font-weight:600;cursor:pointer;padding:10px 0 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .ico[data-del]:hover{color:var(--red)}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.track{grid-column:1/-1;grid-row:2}.line{padding:18px 14px 12px}.add{padding-left:0}}
@@ -167,6 +180,7 @@ li.done .gbody label{color:var(--soft);text-decoration:line-through;text-decorat
     <div><h2>El mapa de 2027</h2><p>Seis líneas y cada objetivo es una estación. Duros, pero alcanzables.</p></div>
     <div><div class="big" id="oPct">0 %</div><div class="muted" id="oTxt"></div></div>
   </div>
+  <div class="sacred" id="sacred"></div>
   <div class="map" id="map"></div>
   <div class="lines" id="lines"></div>
 </section>
@@ -334,13 +348,13 @@ const AREAS=[
  {id:'fit',n:'Cuerpo',b:'5',c:C.green,note:'Números que se pueden medir.',
   g:[{t:'Llegar a 75 kg con un 8 % de grasa',m:{k:'peso',u:'kg',a:71,b:75}},{t:'Levantar 100 kg en press de banca',m:{k:'banca',u:'kg',a:0,b:100}},{t:'Correr 10 km en menos de 50 minutos'},{t:'Hacer una ruta de 100 km en bici en un día'},{t:'Sumar 1.000 km en bici en el año',m:{k:'bici',u:'km',a:0,b:1000}},{t:'Sumar 500 km corriendo en el año',m:{k:'run',u:'km',a:0,b:500}},{t:'Participar en la Ruta de las Fortalezas'}]},
  {id:'yo',n:'Crecimiento personal',b:'6',c:C.vio,note:'Cosas que se quedan contigo.',
-  g:[{t:'Sacarte el título oficial de inglés B2'},{t:'Terminar el curso de alemán en Duolingo'},{t:'Racha de 365 días en Duolingo',m:{k:'racha',u:'días',a:0,b:365}},{t:'Llegar a 1.000 seguidores en redes',m:{k:'seg',u:'seg.',a:0,b:1000}},{t:'Leer 12 libros',m:{k:'libros',u:'libros',a:0,b:12}},{t:'Aprobar el examen oficial de alemán A1 (Goethe)'}]}
+  g:[{t:'Sacarte el título oficial de inglés B2'},{t:'Terminar el curso de alemán en Duolingo'},{t:'Racha de 365 días en Duolingo',m:{k:'racha',u:'días',a:0,b:365}},{t:'Llegar a 1.000 seguidores en redes',m:{k:'seg',u:'seg.',a:0,b:1000}},{t:'Leer 12 libros',m:{k:'libros',u:'libros',a:0,b:12}},{t:'Aprobar el examen oficial de alemán A1 (Goethe)'},{t:'Completar un curso de mecanografía'}]}
 ];
 const MLAB={ia:'€ ganados con lo que construyes',media:'Nota media de 1.º',subs1:'Suscriptores Millones y Mitos',subs2:'Suscriptores 2.º canal',peso:'Peso',banca:'Press de banca',bici:'Km en bici',run:'Km corriendo',racha:'Racha Duolingo',seg:'Seguidores en redes',libros:'Libros leídos',videos:'Vídeos publicados',vistas:'Vistas totales del canal'};
 const REV=[['2027-03-31','Revisión 1'],['2027-06-30','Revisión 2'],['2027-09-30','Revisión 3'],['2027-12-31','Revisión final']];
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const KEY='objetivos2027v2';
-const blank=()=>({done:{},extra:{},txt:{},hid:{},tgt:{},val:{peso:71},rev:{},notes:{},mon:{},money:[],car:5000});
+const blank=()=>({done:{},extra:{},txt:{},hid:{},tgt:{},star:{},val:{peso:71},rev:{},notes:{},mon:{},money:[],car:5000});
 let S=blank();
 const norm=p=>{const b=blank();for(const k in b)if(p&&p[k]!=null)b[k]=p[k];return b};
 try{const r=localStorage.getItem(KEY);if(r)S=norm(JSON.parse(r))}catch(e){}
@@ -402,16 +416,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nstep]');i
 /* objetivos */
 let editing=null;
 const pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const starI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>';
 const trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 const cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function rObj(){
+  const SG=[];AREAS.forEach(a=>goals(a).forEach(g=>{if(S.star[g.id])SG.push({a,g})}));
+  $('sacred').innerHTML=`<h3>${starI}Los 3 sagrados</h3>`+(SG.length?`<ul>${SG.map(({a,g})=>`<li class="${S.done[g.id]?'done':''}" style="--c:${a.c}"><input class="chk" type="checkbox" id="sg-${g.id}" data-g="${g.id}" ${S.done[g.id]?'checked':''}><label for="sg-${g.id}">${esc(g.t)}</label><span class="tag">L${a.b}</span></li>`).join('')}</ul>${SG.length<3?`<p class="hint">Te quedan ${3-SG.length} por elegir. Pulsa la estrella de un objetivo.</p>`:''}`:'<p class="hint">Elige tus 3 objetivos más importantes del año pulsando la estrella de cada uno. Van primero, siempre.</p>');
   const T=tally();$('oPct').textContent=Math.round(T.d/T.t*100)+' %';$('oTxt').textContent=`${T.d} de ${T.t} estaciones`;
   $('map').innerHTML=AREAS.map(a=>{const G=goals(a),k=G.length,d=G.filter(g=>S.done[g.id]).length;let last=-1;G.forEach((g,i)=>{if(S.done[g.id])last=i});
     const pos=i=>k>1?`calc(11px + (100% - 22px) * ${i/(k-1)})`:'50%';
     return `<a class="row" href="#${a.id}" data-jump="${a.id}" style="--c:${a.c}"><span class="lab"><span class="badge">L${a.b}</span>${esc(a.n)}</span><span class="track"><i style="width:${last<1?0:`calc((100% - 22px) * ${last/(k-1)})`}"></i>${G.map((g,i)=>`<span class="st${S.done[g.id]?' on':''}" style="left:${pos(i)}"></span>`).join('')}</span><span class="cnt">${d}/${k}</span></a>`}).join('');
   $('lines').innerHTML=AREAS.map(a=>`<article class="line${a.main?' main':''}" id="${a.id}" style="--c:${a.c}">
     <div class="lh"><span class="badge">L${a.b}</span><h3>${esc(a.n)}</h3></div><p class="note">${esc(a.note)}</p>
-    <ol class="stops">${goals(a).map(g=>`<li class="${S.done[g.id]?'done':''}"><input class="chk" type="checkbox" id="g-${g.id}" data-g="${g.id}" ${S.done[g.id]?'checked':''}><div class="gbody">${editing===g.id?`<form class="edit" data-save="${g.id}" data-a="${a.id}"><input class="inp" id="e-${g.id}" name="txt" value="${esc(g.t)}" aria-label="Editar objetivo">${g.m&&!g.m.auto?numEdit(g):''}<div class="erow"><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-ed="${g.id}">Cancelar</button></div></form>`:`<label for="g-${g.id}">${g.q?`<span class="q">${esc(g.q)}</span>`:''}${esc(g.t)}</label>`}${g.m?`<div class="gm"><div class="meter"><i style="width:${mpct(g.m)*100}%"></i></div><b>${num(mval(g.m))} / ${num(mtgt(g.m))} ${esc(g.m.u)}</b></div>`:''}</div><button class="ico" type="button" data-ed="${g.id}" aria-label="Editar objetivo" title="Editar">${pen}</button><button class="ico" type="button" data-del="${g.id}" data-a="${a.id}" data-x="${g.x?1:''}" aria-label="Borrar objetivo" title="Borrar">${trash}</button></li>`).join('')}</ol>
+    <ol class="stops">${goals(a).map(g=>`<li class="${S.done[g.id]?'done':''}"><input class="chk" type="checkbox" id="g-${g.id}" data-g="${g.id}" ${S.done[g.id]?'checked':''}><div class="gbody">${editing===g.id?`<form class="edit" data-save="${g.id}" data-a="${a.id}"><input class="inp" id="e-${g.id}" name="txt" value="${esc(g.t)}" aria-label="Editar objetivo">${g.m&&!g.m.auto?numEdit(g):''}<div class="erow"><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-ed="${g.id}">Cancelar</button></div></form>`:`<label for="g-${g.id}">${g.q?`<span class="q">${esc(g.q)}</span>`:''}${esc(g.t)}</label>`}${g.m?`<div class="gm"><div class="meter"><i style="width:${mpct(g.m)*100}%"></i></div><b>${num(mval(g.m))} / ${num(mtgt(g.m))} ${esc(g.m.u)}</b></div>`:''}</div><button class="ico star${S.star[g.id]?' on':''}" type="button" data-star="${g.id}" aria-label="Marcar como sagrado" title="Sagrado">${starI}</button><button class="ico" type="button" data-ed="${g.id}" aria-label="Editar objetivo" title="Editar">${pen}</button><button class="ico" type="button" data-del="${g.id}" data-a="${a.id}" data-x="${g.x?1:''}" aria-label="Borrar objetivo" title="Borrar">${trash}</button></li>`).join('')}</ol>
     ${(()=>{const h=a.g.filter((x,i)=>S.hid[a.id+'-'+i]).length;return h?`<button class="restore" type="button" data-restore="${a.id}">Recuperar ${h} objetivo${h>1?'s':''} borrado${h>1?'s':''}</button>`:''})()}
     <form class="add" data-add="${a.id}"><input class="inp" id="add-${a.id}" placeholder="Añadir objetivo" aria-label="Añadir objetivo a ${esc(a.n)}" autocomplete="off"><button class="btn" type="submit">Añadir</button></form></article>`).join('');
   if(editing){const f=$('e-'+editing);if(f){f.focus();f.select()}}
@@ -419,6 +436,7 @@ function rObj(){
 $('v-objetivos').addEventListener('change',e=>{const g=e.target.dataset.g;if(!g)return;if(e.target.checked)S.done[g]=1;else delete S.done[g];save();rObj()});
 $('v-objetivos').addEventListener('click',e=>{
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();$(j.dataset.jump).scrollIntoView({behavior:'smooth'});return}
+  const sb=e.target.closest('[data-star]');if(sb){const id=sb.dataset.star;if(S.star[id])delete S.star[id];else{const n=AREAS.flatMap(goals).filter(g=>S.star[g.id]).length;if(n>=3){st('err','Ya tienes 3 sagrados');setTimeout(()=>st('ok','Al día ✓'),2500);return}S.star[id]=1}save();rObj();return}
   const ed=e.target.closest('[data-ed]');if(ed){editing=editing===ed.dataset.ed?null:ed.dataset.ed;rObj();return}
   const d=e.target.closest('[data-del]');if(d){const a=d.dataset.a,id=d.dataset.del;if(d.dataset.x)S.extra[a]=(S.extra[a]||[]).filter(x=>x.id!==id);else S.hid[id]=1;delete S.done[id];if(editing===id)editing=null;save();rObj();return}
   const r=e.target.closest('[data-restore]');if(r){const a=r.dataset.restore;for(const k of Object.keys(S.hid))if(k.startsWith(a+'-'))delete S.hid[k];save();rObj()}});
