@@ -318,19 +318,19 @@ li.done .gbody label{color:var(--soft);text-decoration:line-through;text-decorat
 const C={red:'#e6261f',blue:'#0a5cff',amber:'#d99a00',mag:'#d4145a',green:'#00a05a',vio:'#7b3ff2'};
 const AREAS=[
  {id:'ia',n:'Programación + IA',b:'1',c:C.red,main:true,note:'La apuesta principal: que te paguen por algo que hayas construido tú. Mínimo 5 horas a la semana.',
-  g:[{q:'Ene–mar',t:'Terminar la app de estudio o la de gimnasio, publicada en GitHub y usándola a diario'},{q:'Abr–jun',t:'Tener 2 herramientas publicadas online que use al menos otra persona'},{q:'Jul–sep',t:'Entregar una web o automatización a un negocio real'},{q:'Oct–dic',t:'Ganar 300 € con lo que construyas',m:{k:'ia',u:'€',a:0,b:300}}]},
+  g:[{q:'Ene–mar',t:'Terminar la app de estudio o la de gimnasio, publicada en GitHub y usándola a diario'},{q:'Abr–jun',t:'Tener 2 herramientas publicadas online que use al menos otra persona'},{q:'Jul–sep',t:'Entregar una web o automatización a un negocio real'},{q:'Oct–dic',t:'Ganar 300 € con lo que construyas',m:{k:'ia',u:'€',a:0,b:300}},{t:'Publicar una app en la App Store'}]},
  {id:'uni',n:'Universidad',b:'2',c:C.blue,note:'1.º entero aprobado y con nota.',
   g:[{t:'Aprobar todas las asignaturas de 1.º sin ir a la convocatoria de julio'},{t:'Terminar 1.º con una media de 7 o más',m:{k:'media',u:'',a:5,b:7}},{t:'Sacar un sobresaliente (9 o más) en al menos una asignatura'},{t:'Aprobar Física con un 7 o más'}]},
  {id:'din',n:'Dinero y trabajo',b:'3',c:C.amber,note:'Solo el dinero ganado trabajando. Meta final: comprarte el coche. Se rellena solo desde la pestaña Dinero.',
-  g:[{t:'Tener un trabajo fijo de fin de semana antes de marzo'},{t:'Ganar 4.000 € trabajando en 2027',m:{k:'ganado',u:'€',a:0,b:4000,auto:1}},{t:'Tener 2.000 € en la hucha del coche',m:{k:'saldo',u:'€',a:0,b:2000,auto:1}},{t:'Comprarme el coche',m:{k:'saldo',u:'€',a:0,b:'car',auto:1}}]},
+  g:[{t:'Tener un trabajo fijo de fin de semana antes de marzo'},{t:'Ganar 4.000 € trabajando en 2027',m:{k:'ganado',u:'€',a:0,b:4000,auto:1}},{t:'Tener 2.000 € en la hucha del coche',m:{k:'saldo',u:'€',a:0,b:2000,auto:1}},{t:'Comprarme el coche',m:{k:'saldo',u:'€',a:0,b:'car',auto:1}},{t:'Que me cojan de socorrista este verano'},{t:'Tener un mes récord de 1.000 € ganados trabajando',m:{k:'record',u:'€',a:0,b:1000,auto:1}}]},
  {id:'yt',n:'YouTube',b:'4',c:C.mag,note:'Llegar a monetizar, primero Millones y Mitos y luego un segundo canal.',
-  g:[{t:'500 suscriptores en Millones y Mitos',m:{k:'subs1',u:'subs',a:0,b:500}},{t:'Monetizar Millones y Mitos (entrar en el Programa de Socios)'},{t:'1.000 suscriptores en Millones y Mitos',m:{k:'subs1',u:'subs',a:0,b:1000}},{t:'Lanzar el segundo canal y llegar a 500 suscriptores',m:{k:'subs2',u:'subs',a:0,b:500}},{t:'Monetizar el segundo canal'},{t:'Un vídeo con más de 100.000 vistas'}]},
+  g:[{t:'500 suscriptores en Millones y Mitos',m:{k:'subs1',u:'subs',a:0,b:500}},{t:'Monetizar Millones y Mitos (entrar en el Programa de Socios)'},{t:'1.000 suscriptores en Millones y Mitos',m:{k:'subs1',u:'subs',a:0,b:1000}},{t:'Lanzar el segundo canal y llegar a 500 suscriptores',m:{k:'subs2',u:'subs',a:0,b:500}},{t:'Monetizar el segundo canal'},{t:'Un vídeo con más de 100.000 vistas'},{t:'Publicar 150 vídeos en el año',m:{k:'videos',u:'vídeos',a:0,b:150}},{t:'Llegar a 1 millón de vistas totales en el canal',m:{k:'vistas',u:'vistas',a:0,b:1000000}}]},
  {id:'fit',n:'Cuerpo',b:'5',c:C.green,note:'Números que se pueden medir.',
-  g:[{t:'Llegar a 75 kg con un 8 % de grasa',m:{k:'peso',u:'kg',a:71,b:75}},{t:'Levantar 100 kg en press de banca',m:{k:'banca',u:'kg',a:0,b:100}},{t:'Correr 10 km en menos de 50 minutos'},{t:'Hacer una ruta de 100 km en bici en un día'},{t:'Sumar 1.000 km en bici en el año',m:{k:'bici',u:'km',a:0,b:1000}},{t:'Sumar 500 km corriendo en el año',m:{k:'run',u:'km',a:0,b:500}}]},
+  g:[{t:'Llegar a 75 kg con un 8 % de grasa',m:{k:'peso',u:'kg',a:71,b:75}},{t:'Levantar 100 kg en press de banca',m:{k:'banca',u:'kg',a:0,b:100}},{t:'Correr 10 km en menos de 50 minutos'},{t:'Hacer una ruta de 100 km en bici en un día'},{t:'Sumar 1.000 km en bici en el año',m:{k:'bici',u:'km',a:0,b:1000}},{t:'Sumar 500 km corriendo en el año',m:{k:'run',u:'km',a:0,b:500}},{t:'Participar en la Ruta de las Fortalezas'}]},
  {id:'yo',n:'Crecimiento personal',b:'6',c:C.vio,note:'Cosas que se quedan contigo.',
-  g:[{t:'Sacarte el título oficial de inglés B2'},{t:'Terminar el curso de alemán en Duolingo'},{t:'Racha de 365 días en Duolingo',m:{k:'racha',u:'días',a:0,b:365}},{t:'Llegar a 1.000 seguidores en redes',m:{k:'seg',u:'seg.',a:0,b:1000}},{t:'Leer 12 libros',m:{k:'libros',u:'libros',a:0,b:12}}]}
+  g:[{t:'Sacarte el título oficial de inglés B2'},{t:'Terminar el curso de alemán en Duolingo'},{t:'Racha de 365 días en Duolingo',m:{k:'racha',u:'días',a:0,b:365}},{t:'Llegar a 1.000 seguidores en redes',m:{k:'seg',u:'seg.',a:0,b:1000}},{t:'Leer 12 libros',m:{k:'libros',u:'libros',a:0,b:12}},{t:'Aprobar el examen oficial de alemán A1 (Goethe)'}]}
 ];
-const MLAB={ia:'€ ganados con lo que construyes',media:'Nota media de 1.º',subs1:'Suscriptores Millones y Mitos',subs2:'Suscriptores 2.º canal',peso:'Peso',banca:'Press de banca',bici:'Km en bici',run:'Km corriendo',racha:'Racha Duolingo',seg:'Seguidores en redes',libros:'Libros leídos'};
+const MLAB={ia:'€ ganados con lo que construyes',media:'Nota media de 1.º',subs1:'Suscriptores Millones y Mitos',subs2:'Suscriptores 2.º canal',peso:'Peso',banca:'Press de banca',bici:'Km en bici',run:'Km corriendo',racha:'Racha Duolingo',seg:'Seguidores en redes',libros:'Libros leídos',videos:'Vídeos publicados',vistas:'Vistas totales del canal'};
 const REV=[['2027-03-31','Revisión 1'],['2027-06-30','Revisión 2'],['2027-09-30','Revisión 3'],['2027-12-31','Revisión final']];
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const KEY='objetivos2027v2';
@@ -349,7 +349,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const goals=a=>a.g.map((x,i)=>{const id=a.id+'-'+i;return{id,q:x.q||'',t:S.txt[id]||x.t,m:x.m&&S.tgt[id]!=null?{...x.m,b:S.tgt[id]}:x.m}}).filter(g=>!S.hid[g.id]).concat((S.extra[a.id]||[]).map(x=>({id:x.id,q:'',t:x.t,x:true})));
 const money=()=>{let gan=0,gas=0;const by=Array(12).fill(0);for(const e of S.money){const d=day(e.d);if(e.k==='in'){if(d.getFullYear()===2027){gan+=e.v;by[d.getMonth()]+=e.v}}else gas+=e.v}
   const tin=S.money.filter(e=>e.k==='in').reduce((s,e)=>s+e.v,0);return{gan,by,saldo:tin-gas}};
-const mval=m=>{if(m.auto){const M=money();return m.k==='ganado'?M.gan:M.saldo}return +S.val[m.k]||0};
+const mval=m=>{if(m.auto){const M=money();return m.k==='ganado'?M.gan:m.k==='record'?Math.max(...M.by):M.saldo}return +S.val[m.k]||0};
 const mtgt=m=>m.b==='car'?(+S.car||1):m.b;
 const mpct=m=>{const t=mtgt(m),v=mval(m),r=(v-m.a)/(t-m.a);return Math.max(0,Math.min(1,isFinite(r)?r:0))};
 const tally=()=>{let t=0,d=0;AREAS.forEach(a=>goals(a).forEach(g=>{t++;if(S.done[g.id])d++}));return{t,d}};
@@ -384,7 +384,7 @@ const cur=()=>V.find(x=>$('v-'+x).classList.contains('on'))||'objetivos';
 function render(v=cur()){({objetivos:rObj,dinero:rMoney,progreso:rProg,revisiones:rRev})[v]()}
 
 /* contadores */
-const STEP={ia:10,media:0.1,subs1:1,subs2:1,peso:0.1,banca:2.5,bici:1,run:1,racha:1,seg:1,libros:1};
+const STEP={ia:10,media:0.1,subs1:1,subs2:1,peso:0.1,banca:2.5,bici:1,run:1,racha:1,seg:1,libros:1,videos:1,vistas:1000};
 function autoDone(){AREAS.forEach(a=>goals(a).forEach(g=>{if(g.m&&mtgt(g.m)>g.m.a&&mval(g.m)>=mtgt(g.m))S.done[g.id]=1}))}
 const numEdit=g=>`<div class="nedit"><div class="nf"><span>Llevo</span><div class="nrow"><button class="stp" type="button" data-nstep="-1" data-k="${g.m.k}" aria-label="Restar">−</button><input class="inp" type="number" step="any" inputmode="decimal" name="cur" id="c-${g.id}" value="${+S.val[g.m.k]||0}" aria-label="Valor actual"><button class="stp" type="button" data-nstep="1" data-k="${g.m.k}" aria-label="Sumar">+</button></div></div><div class="nf"><span>Sumar</span><input class="inp" type="number" step="any" inputmode="decimal" name="add" id="a-${g.id}" placeholder="0" aria-label="Cantidad a sumar"></div><div class="nf"><span>Meta (${esc(g.m.u)})</span><input class="inp" type="number" step="any" inputmode="decimal" name="tgt" id="t-${g.id}" value="${mtgt(g.m)}" aria-label="Meta"></div></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nstep]');if(!b)return;const f=b.closest('form').querySelector('[name=cur]');const v=(parseFloat(f.value)||0)+(+b.dataset.nstep)*(STEP[b.dataset.k]||1);f.value=Math.max(0,Math.round(v*100)/100)});
@@ -451,8 +451,8 @@ function rProg(){
   const seen=new Set(),rows=[];
   AREAS.forEach(a=>goals(a).forEach(g=>{if(!g.m||seen.has(g.m.k+g.m.b))return;seen.add(g.m.k+g.m.b);rows.push({a,m:g.m})}));
   const M=money();
-  $('metrics').innerHTML=rows.map(({a,m})=>{const lab=m.auto?(m.k==='ganado'?'Ganado trabajando':m.b==='car'?'Hucha para el coche':'Hucha (meta 2.000 €)'):MLAB[m.k]+` (meta ${num(mtgt(m))})`;
-    return `<div class="mt" style="--c:${a.c}"><span class="t">${esc(lab)}</span><span class="v"><b>${m.auto?eur(m.k==='ganado'?M.gan:M.saldo):`${num(mval(m))} ${esc(m.u)}`}</b></span><div class="meter"><i style="width:${mpct(m)*100}%"></i></div><span class="s">${m.auto?'Se actualiza desde la pestaña Dinero':'Se cambia con el lápiz del objetivo'}</span></div>`}).join('');
+  $('metrics').innerHTML=rows.map(({a,m})=>{const lab=m.auto?(m.k==='record'?'Mejor mes ganado (meta 1.000 €)':m.k==='ganado'?'Ganado trabajando':m.b==='car'?'Hucha para el coche':'Hucha (meta 2.000 €)'):MLAB[m.k]+` (meta ${num(mtgt(m))})`;
+    return `<div class="mt" style="--c:${a.c}"><span class="t">${esc(lab)}</span><span class="v"><b>${m.auto?eur(mval(m)):`${num(mval(m))} ${esc(m.u)}`}</b></span><div class="meter"><i style="width:${mpct(m)*100}%"></i></div><span class="s">${m.auto?'Se actualiza desde la pestaña Dinero':'Se cambia con el lápiz del objetivo'}</span></div>`}).join('');
 }
 
 /* revisiones */
